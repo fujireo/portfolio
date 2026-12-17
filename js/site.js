@@ -14,3 +14,17 @@
   },{rootMargin:'-30% 0px -60% 0px'});
   secs.forEach(function(s){s&&io.observe(s)});
 })();
+
+// スクロールしたら青い帯のヘッダーを出す（トップのみ）
+(function(){
+  var h=document.querySelector('.site-head');
+  if(!h||document.body.classList.contains('subpage')) return;
+  function f(){h.classList.toggle('show',window.scrollY>window.innerHeight*0.6)}
+  f();window.addEventListener('scroll',f,{passive:true});
+})();
+// 写真や図がスクロールで入ってきたら、ぼけからピントが合う
+(function(){
+  var els=document.querySelectorAll('.ph,figure img,.fig img');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
+  els.forEach(function(el){el.classList.add('reveal');io.observe(el)});
+})();
