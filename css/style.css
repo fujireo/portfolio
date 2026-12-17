@@ -360,3 +360,5 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
   .town-replay{right:12px;top:66px;bottom:auto;font-size:11px;padding:6px 12px}
 }
 @media (prefers-reduced-motion:reduce){.town-stage,.town-filler,.town-tile{transition:none}.tw{animation:none}}
+.subpage .town-intro{padding-top:68px}
+@media (max-width:899px){.subpage .town-intro{padding-top:60px}}
