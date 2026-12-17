@@ -24,7 +24,7 @@
 })();
 // 写真や図がスクロールで入ってきたら、ぼけからピントが合う
 (function(){
-  var els=document.querySelectorAll('.ph,figure img,.fig img');
+  var els=document.querySelectorAll('.ph,.photo img,.work .thumb img');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
   els.forEach(function(el){el.classList.add('reveal');io.observe(el)});
 })();

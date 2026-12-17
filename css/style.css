@@ -362,3 +362,12 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.town-stage,.town-filler,.town-tile{transition:none}.tw{animation:none}}
 .subpage .town-intro{padding-top:68px}
 @media (max-width:899px){.subpage .town-intro{padding-top:60px}}
+/* 写真 */
+.photo{margin:28px 0}
+.photo img{border-radius:8px;width:100%;height:auto;aspect-ratio:auto}
+.field .photo{margin:0 0 4px}
+.field .photo img{aspect-ratio:3/2;object-fit:cover}
+.cols2 .photo{margin:0}
+.cols2 .photo img{aspect-ratio:3/2;object-fit:cover}
+.work .thumb img{width:100%;height:100%;object-fit:cover}
+.p-hero .bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
