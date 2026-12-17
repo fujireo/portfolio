@@ -273,7 +273,6 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
   .meta-col{border-right:none;border-left:2px solid var(--blue);padding:0 0 0 12px;text-align:left;min-width:0}
   .hero-lead{margin:40px 0 0;font-size:15px}
 }
-@media (prefers-reduced-motion:reduce){.reveal{filter:none;opacity:1;transform:none}.site-head{transition:none}}
 
 /* ============================================================
    動く模式図（FigmaのSVGをそのまま使い、レイヤーごとに動かす）
@@ -330,9 +329,6 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
 .play .sg-bubbles > *{animation:pop .45s calc(1.3s + var(--i,0) * 35ms) ease both}
 .play .sg-bubbles{animation:bob 4s 3.4s ease-in-out infinite}
 
-@media (prefers-reduced-motion:reduce){
-  .schema *,.schema{animation:none!important;opacity:1!important;clip-path:none!important}
-}
 
 /* ============================================================
    作品ページの入口：町の鳥瞰 → この作品の模式図へ寄る
@@ -359,7 +355,6 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
   .tc-title{font-size:15px}
   .town-replay{right:12px;top:66px;bottom:auto;font-size:11px;padding:6px 12px}
 }
-@media (prefers-reduced-motion:reduce){.town-stage,.town-filler,.town-tile{transition:none}.tw{animation:none}}
 .subpage .town-intro{padding-top:68px}
 @media (max-width:899px){.subpage .town-intro{padding-top:60px}}
 /* 写真 */
@@ -399,4 +394,3 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
 /* 走り終わったら、トップの文字が下からふわっと出る */
 .hero-in .bigname,.hero-in .hero-lead,.hero-in .meta-col,.hero-in .hero-nav{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .hero-in .hero-lead{animation-delay:.15s}.hero-in .meta-col{animation-delay:.3s}.hero-in .hero-nav{animation-delay:.45s}
-@media (prefers-reduced-motion:reduce){#opening{display:none}}

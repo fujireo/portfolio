@@ -60,7 +60,7 @@
   var zoomed=false,timer;
   function go(z){zoomed=z;intro.classList.toggle('zoomed',z);fit(z);
     intro.querySelector('.town-replay').textContent=z?'町全体を見る':'作品に寄る'}
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce=false;
   stage.style.transition='none';fit(false);stage.offsetHeight;stage.style.transition='';
   timer=setTimeout(function(){go(true)},reduce?0:1800);
   intro.querySelector('.town-replay').addEventListener('click',function(){clearTimeout(timer);go(!zoomed)});
@@ -73,7 +73,7 @@
   var finished=false;
   function end(){ if(finished) return; finished=true; op.classList.add('done'); document.documentElement.style.overflow='';
     if(hero) hero.classList.add('hero-in'); setTimeout(function(){op.remove()},900); }
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash){ op.remove(); return; }
+  if(location.hash){ op.remove(); return; }
   document.documentElement.style.overflow='hidden';
   setTimeout(end,3050);
   op.querySelector('.op-skip').addEventListener('click',end);
