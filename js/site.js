@@ -66,3 +66,16 @@
   intro.querySelector('.town-replay').addEventListener('click',function(){clearTimeout(timer);go(!zoomed)});
   window.addEventListener('resize',function(){stage.style.transition='none';fit(zoomed);stage.offsetHeight;stage.style.transition=''});
 })();
+// オープニング
+(function(){
+  var op=document.getElementById('opening'); if(!op) return;
+  var hero=document.querySelector('.hero');
+  var finished=false;
+  function end(){ if(finished) return; finished=true; op.classList.add('done'); document.documentElement.style.overflow='';
+    if(hero) hero.classList.add('hero-in'); setTimeout(function(){op.remove()},900); }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash){ op.remove(); return; }
+  document.documentElement.style.overflow='hidden';
+  setTimeout(end,3050);
+  op.querySelector('.op-skip').addEventListener('click',end);
+  op.addEventListener('click',function(e){ if(e.target===op) end(); });
+})();

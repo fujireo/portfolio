@@ -371,3 +371,32 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
 .cols2 .photo img{aspect-ratio:3/2;object-fit:cover}
 .work .thumb img{width:100%;height:100%;object-fit:cover}
 .p-hero .bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+
+/* ============================================================
+   トップのオープニング：模式図の人形が走ってきて、顔が画面いっぱいに
+   ============================================================ */
+#opening{position:fixed;inset:0;z-index:100;background:#F6F4EF;overflow:hidden;transition:opacity .7s ease,visibility 0s .7s}
+#opening.done{opacity:0;visibility:hidden}
+#opening .op-ground{position:absolute;left:0;right:0;top:64%;bottom:0;background:#E4EADA;border-top:3px solid #283582}
+#opening .op-hill{position:absolute;left:-10%;right:-10%;top:52%;height:20%;background:radial-gradient(ellipse at 30% 100%,#E4EADA 60%,transparent 61%),radial-gradient(ellipse at 75% 100%,#E4EADA 55%,transparent 56%)}
+#opening .op-runner{position:absolute;left:50%;top:64%;width:120px;height:160px;margin:-150px 0 0 -60px;
+  transform-origin:50% 25%;animation:op-approach 2.7s cubic-bezier(.55,0,.85,.55) .3s both}
+#opening .op-runner svg{width:100%;height:100%;overflow:visible;animation:op-bob .2s ease-in-out infinite alternate}
+#opening .leg{transform-box:fill-box;transform-origin:50% 0}
+#opening .leg.l{animation:op-leg .2s ease-in-out infinite alternate}
+#opening .leg.r{animation:op-leg .2s ease-in-out infinite alternate-reverse}
+#opening .arm.l{transform-box:fill-box;transform-origin:100% 0;animation:op-leg .2s ease-in-out infinite alternate-reverse}
+#opening .arm.r{transform-box:fill-box;transform-origin:0 0;animation:op-leg .2s ease-in-out infinite alternate}
+#opening .eye{animation:op-blink 2.7s .3s step-end both}
+@keyframes op-approach{0%{transform:translateX(-30vw) scale(.06)}40%{transform:translateX(6vw) scale(.3)}75%{transform:translateX(0) scale(1.4)}100%{transform:translateX(0) scale(60)}}
+@keyframes op-bob{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes op-leg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes op-blink{0%,82%,86%,100%{transform:none}84%{transform:scaleY(.1)}}
+#opening .eye{transform-box:fill-box;transform-origin:center}
+#opening .op-skip{position:absolute;right:20px;bottom:20px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;color:#283582;background:transparent;border:1.5px solid #283582;border-radius:99px;padding:6px 14px;cursor:pointer}
+#opening .op-hello{position:absolute;left:0;right:0;top:20%;text-align:center;color:#0A1EFF;font-weight:700;letter-spacing:.2em;font-size:13px;opacity:0;animation:op-hello 1.4s .2s ease both}
+@keyframes op-hello{0%{opacity:0}30%,70%{opacity:1}100%{opacity:0}}
+/* 走り終わったら、トップの文字が下からふわっと出る */
+.hero-in .bigname,.hero-in .hero-lead,.hero-in .meta-col,.hero-in .hero-nav{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero-in .hero-lead{animation-delay:.15s}.hero-in .meta-col{animation-delay:.3s}.hero-in .hero-nav{animation-delay:.45s}
+@media (prefers-reduced-motion:reduce){#opening{display:none}}
