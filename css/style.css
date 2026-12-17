@@ -372,7 +372,7 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
    ============================================================ */
 #opening{position:fixed;inset:0;z-index:100;background:#F6F4EF;overflow:hidden;transition:opacity .7s ease,visibility 0s .7s}
 #opening.done{opacity:0;visibility:hidden}
-#opening .op-ground{position:absolute;left:0;right:0;top:64%;bottom:0;background:#E4EADA;border-top:3px solid #283582}
+#opening .op-ground{position:absolute;left:0;right:0;top:64%;bottom:0;background:#E4EADA}
 #opening .op-hill{position:absolute;left:-10%;right:-10%;top:52%;height:20%;background:radial-gradient(ellipse at 30% 100%,#E4EADA 60%,transparent 61%),radial-gradient(ellipse at 75% 100%,#E4EADA 55%,transparent 56%)}
 #opening .op-runner{position:absolute;left:50%;top:64%;width:120px;height:160px;margin:-150px 0 0 -60px;
   transform-origin:50% 25%;animation:op-approach 2.7s cubic-bezier(.55,0,.85,.55) .3s both}
