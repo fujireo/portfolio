@@ -246,7 +246,7 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
 .br{font-weight:700;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
 .br::before{content:"[ "}.br::after{content:" ]"}
 .hero{position:relative;min-height:100vh;padding:0;display:flex;flex-direction:column;justify-content:space-between}
-.hero .wrap{max-width:none;padding:36px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
+.hero .wrap{max-width:none;width:100%;padding:36px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
 .hero-nav{list-style:none;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .hero-nav a{text-decoration:none;font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--blue);display:inline-flex;align-items:center;gap:12px}
 .hero-nav a .bk{font-weight:300;font-size:30px;line-height:1}
