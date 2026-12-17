@@ -274,3 +274,62 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
   .hero-lead{margin:40px 0 0;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.reveal{filter:none;opacity:1;transform:none}.site-head{transition:none}}
+
+/* ============================================================
+   動く模式図（FigmaのSVGをそのまま使い、レイヤーごとに動かす）
+   ============================================================ */
+.schema-wrap{background:#F5F4EF;border-radius:10px;overflow:hidden;margin:32px 0}
+.schema{display:block;width:100%;height:auto}
+.schema .sg,.schema .sg > *{transform-box:fill-box;transform-origin:center}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes wipeLoop{0%{clip-path:inset(0 100% 0 0);opacity:1}35%{clip-path:inset(0 0 0 0);opacity:1}85%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translateX(-18px)}50%{transform:translateX(18px)}}
+@keyframes bus{0%{opacity:0;transform:translate(-150px,116px)}10%{opacity:1}62%{opacity:1;transform:translate(105px,-82px)}72%,100%{opacity:0;transform:translate(118px,-92px)}}
+@keyframes route{0%,55%{clip-path:inset(0 100% 0 0)}90%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@keyframes walk{0%,100%{transform:translate(0,0)}25%{transform:translate(4px,-4px)}50%{transform:translate(8px,0)}75%{transform:translate(4px,-4px)}}
+
+.js .schema:not(.play) .sg-houses,.js .schema:not(.play) .sg-voices,.js .schema:not(.play) .sg-school,
+.js .schema:not(.play) .sg-hall,.js .schema:not(.play) .sg-staff,.js .schema:not(.play) .sg-plan,
+.js .schema:not(.play) .sg-wall > *,.js .schema:not(.play) .sg-nums > *,.js .schema:not(.play) .sg-arrows,
+.js .schema:not(.play) .sg-stall,.js .schema:not(.play) .sg-board,.js .schema:not(.play) .sg-clerk,
+.js .schema:not(.play) .sg-seats,.js .schema:not(.play) .sg-bubbles > *,.js .schema:not(.play) .sg-walkers{opacity:0}
+
+/* 壁（むかわ） */
+.play .sg-houses{animation:rise .7s ease both}
+.play .sg-voices{animation:rise .7s .15s ease both, bob 3.2s 1.5s ease-in-out infinite}
+.play .sg-school{animation:rise .7s .3s ease both}
+.play .sg-wall > *{animation:drop .5s calc(.5s + var(--i,0) * 25ms) cubic-bezier(.3,1.4,.5,1) both}
+.play .sg-hall{animation:rise .7s .6s ease both}
+.play .sg-staff{animation:rise .7s .8s ease both}
+.play .sg-plan{animation:rise .7s 1s ease both}
+.play .sg-arrows{animation:wipeLoop 5s 1.6s linear infinite both}
+.play .sg-nums > *{animation:pop .5s calc(2.2s + var(--i,0) * 120ms) ease both}
+
+/* 登山口（国分寺） */
+.play .sg-sun{animation:spin 40s linear infinite}
+.play .sg-cloud{animation:drift 9s ease-in-out infinite}
+.play .sg-slope > g{animation:bus 6s .3s ease-in-out infinite both}
+.play .sg-route{animation:route 6s .3s linear infinite both}
+.play .sg-walkers{animation:rise .7s .4s ease both, walk 1.6s 1.2s ease-in-out infinite}
+.play .sg-height{animation:grow .9s .3s ease-out both;transform-origin:center bottom}
+.play .sg-spring{animation:bob 2.4s ease-in-out infinite}
+
+/* 屋台（芝浦） */
+.play .sg-canal{animation:drift 7s ease-in-out infinite}
+.play .sg-arrow{animation:nudge 1.6s ease-in-out infinite}
+.play .sg-board{animation:rise .6s .2s ease both}
+.play .sg-stall{animation:rise .7s .4s ease both}
+.play .sg-clerk{animation:rise .6s .7s ease both, bob 2.8s 1.6s ease-in-out infinite}
+.play .sg-seats{animation:rise .7s .9s ease both}
+.play .sg-bubbles > *{animation:pop .45s calc(1.3s + var(--i,0) * 35ms) ease both}
+.play .sg-bubbles{animation:bob 4s 3.4s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){
+  .schema *,.schema{animation:none!important;opacity:1!important;clip-path:none!important}
+}

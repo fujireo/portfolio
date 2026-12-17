@@ -28,3 +28,15 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
   els.forEach(function(el){el.classList.add('reveal');io.observe(el)});
 })();
+// 模式図：見えたら動き出す
+(function(){
+  var list=document.querySelectorAll('.schema');
+  list.forEach(function(svg){
+    ['.sg-wall','.sg-nums','.sg-bubbles'].forEach(function(sel){
+      var g=svg.querySelector(sel); if(!g) return;
+      [].forEach.call(g.children,function(c,i){c.style.setProperty('--i',i)});
+    });
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('play');io.unobserve(e.target)}})},{threshold:.3});
+  list.forEach(function(s){io.observe(s)});
+})();
